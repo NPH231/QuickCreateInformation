@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Random Vietnamese Name</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>🎲 Random Tên Việt</h1>
+    <p class="sub">Tạo tên hoàn chỉnh Nam/Nữ và có thể kèm địa chỉ (đúng dải số nhà theo từng đường).</p>
+
+    <div class="grid">
+      <div class="box">
+        <div class="label">Chế độ đệm</div>
+        <select id="middleMode">
+          <option value="auto" selected>Tự chọn (50/50: 1 chữ hoặc 2 chữ)</option>
+          <option value="one">Chỉ đệm 1 chữ</option>
+          <option value="two">Chỉ đệm 2 chữ</option>
+        </select>
+        <div class="hint">
+          Đệm 2 chữ sẽ tạo tên dạng <b>4 từ</b>: <b>Họ + Đệm1 + Đệm2 + Tên</b>.
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label">Số lượng tạo</div>
+        <div class="row2">
+          <input id="batchCount" type="number" min="1" max="200" value="20" />
+          <button class="ghost" id="btnClear">Xoá list</button>
+        </div>
+        <div class="hint">Tạo 1–200 dòng/lần.</div>
+      </div>
+    </div>
+
+    <!-- MOVED UP: Name buttons -->
+    <div class="row" style="margin-top:12px;">
+      <button class="male" id="btnMale">👦 Tạo Nam</button>
+      <button class="female" id="btnFemale">👧 Tạo Nữ</button>
+      <button class="random" id="btnMix">🔀 Trộn</button>
+    </div>
+
+    <div class="box" style="margin-top:10px;">
+      <div class="label">Tuỳ chọn địa chỉ</div>
+      <div class="row" style="margin:8px 0 0;">
+        <label class="pill" style="cursor:pointer;">
+          <input id="withAddress" type="checkbox" style="transform:translateY(1px); margin-right:8px;">
+          Kèm địa chỉ (random tiền tố + số nhà đúng dải)
+        </label>
+        <button class="ghost" id="btnOnlyAddress">📍 Tạo địa chỉ</button>
+        <button class="ghost" id="btnCopyAddress">Copy địa chỉ</button>
+      </div>
+      <div class="hint" id="addressHint">
+        Dải hiện có: QL50 (lẻ 3–241), Phạm Thế Hiển (chẵn 1044–1446, lẻ 1011–1327) — P5 Q8 HCM.
+      </div>
+    </div>
+
+    <div class="out">
+      <div>
+        <div class="cap">Kết quả mới nhất</div>
+        <div class="name" id="resultName">—</div>
+        <div class="meta" id="resultMeta"></div>
+        <div class="meta" id="resultAddress" style="margin-top:6px;"></div>
+      </div>
+      <div class="stack">
+        <button class="copy" id="btnCopyOne">Copy 1</button>
+        <button class="copy" id="btnCopyAll">Copy list</button>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:12px;">
+      <div class="label">Danh sách</div>
+      <div id="batchList" class="list">(chưa có)</div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
